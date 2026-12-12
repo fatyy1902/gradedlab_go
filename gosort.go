@@ -52,27 +52,53 @@ func SplitChunks(nums []int, k int) [][]int {
 		start += size
 	}
 	return chunks
-
-	
 	
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
 	// TODO
-	return nil
+	mer := make([]int, 0, len(a)+len(b))
+	i, j := 0, 0
+	for i < len(a) && j < len(b) {
+		if a[i] <= b[j] {
+			mer = append(res, a[i])
+			i++
+		} else {
+			mer = append(res, b[j])
+			j++
+		}
+	}
+	mer = append(mer, a[i:])
+	mer = append(mer, b[j:])
+	return mer
+	
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
 	// TODO
-	return nil
+	res := []int{}
+	for _, c := range chunks {
+		res = MergeTwo(res, c)
+	}
+	return res
+	
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	// TODO
+	var wg sync.WaitGroup
+	for _, c := range chunks {
+		wg.Add(1)
+		go func(chunk []int) {
+			defer wg.Done()
+			sortFn(chunk)
+		}(c)
+	}
+	wg.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
