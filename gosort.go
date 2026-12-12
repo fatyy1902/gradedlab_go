@@ -3,6 +3,13 @@
 
 package main
 
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Sokhna"
@@ -17,14 +24,37 @@ const (
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
 	// TODO
-	return 0
+	k := 0
+	for k*k < n {
+		k++
+	}
+	if k < 4 {
+		return 4
+	}
+	return k
+	
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
 	// TODO
-	return nil
+		chunks := make([][]int, k)
+	base := len(nums) / k
+	rem := len(nums) % k
+	start := 0
+	for i := 0; i < k; i++ {
+		size := base
+		if i < rem {
+			size++
+		}
+		chunks[i] = nums[start : start+size : start+size]
+		start += size
+	}
+	return chunks
+
+	
+	
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
