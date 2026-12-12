@@ -106,12 +106,30 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
 	// TODO
-	return nil
+	cp := make([]int, len(nums))
+	copy(cp, nums)
+	chunks := SplitChunks(cp, ChunkCount(len(cp)))
+	SortChunks(chunks, SortChunk)
+	return MergeAll(chunks)
+	
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
 	// TODO
-	return nil, nil
+	nums := []int{}
+	for i, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		v, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, v)
+	}
+	return nums, nil
+	
 }
