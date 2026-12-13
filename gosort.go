@@ -1,6 +1,5 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
-
+// Sokhna GUEYE 260ADB182
+// Resources used: AI Chat GPT
 package main
 
 import (
@@ -37,6 +36,8 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+// AI (Chat GPT): helped structure index/remainder splitting so larger chunks
+// come first and capped slice capacity ([start:end:end]) to avoid shared-array aliasing.
 func SplitChunks(nums []int, k int) [][]int {
 	// TODO
 		chunks := make([][]int, k)
@@ -58,20 +59,20 @@ func SplitChunks(nums []int, k int) [][]int {
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
 	// TODO
-	mer := make([]int, 0, len(a)+len(b))
+    res := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
 	for i < len(a) && j < len(b) {
 		if a[i] <= b[j] {
-			mer = append(res, a[i])
+			res = append(res, a[i])
 			i++
 		} else {
-			mer = append(res, b[j])
+			res = append(res, b[j])
 			j++
 		}
 	}
-	mer = append(mer, a[i:])
-	mer = append(mer, b[j:])
-	return mer
+	res = append(res, a[i:]...)
+	res = append(res, b[j:]...)
+	return res
 	
 }
 
@@ -116,6 +117,8 @@ func ConcurrentSort(nums []int) []int {
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
+// AI (ChatGPT): suggested tracking the original 1-based line index before
+// trimming whitespace so error messages report accurate line numbers.
 func ParseNumbers(text string) ([]int, error) {
 	// TODO
 	nums := []int{}
