@@ -1,5 +1,5 @@
 // Sokhna GUEYE 260ADB182
-// Resources used: AI Chat GPT
+// Resources used: AI Chat GPT and https://go.dev/tour/
 package main
 
 import (
@@ -31,7 +31,7 @@ func ChunkCount(n int) int {
 		return 4
 	}
 	return k
-	
+
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
@@ -40,7 +40,7 @@ func ChunkCount(n int) int {
 // come first and capped slice capacity ([start:end:end]) to avoid shared-array aliasing.
 func SplitChunks(nums []int, k int) [][]int {
 	// TODO
-		chunks := make([][]int, k)
+	chunks := make([][]int, k)
 	base := len(nums) / k
 	rem := len(nums) % k
 	start := 0
@@ -53,13 +53,13 @@ func SplitChunks(nums []int, k int) [][]int {
 		start += size
 	}
 	return chunks
-	
+
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
 	// TODO
-    res := make([]int, 0, len(a)+len(b))
+	res := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
 	for i < len(a) && j < len(b) {
 		if a[i] <= b[j] {
@@ -73,7 +73,7 @@ func MergeTwo(a, b []int) []int {
 	res = append(res, a[i:]...)
 	res = append(res, b[j:]...)
 	return res
-	
+
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
@@ -84,7 +84,7 @@ func MergeAll(chunks [][]int) []int {
 		res = MergeTwo(res, c)
 	}
 	return res
-	
+
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
@@ -112,7 +112,7 @@ func ConcurrentSort(nums []int) []int {
 	chunks := SplitChunks(cp, ChunkCount(len(cp)))
 	SortChunks(chunks, SortChunk)
 	return MergeAll(chunks)
-	
+
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
@@ -134,5 +134,5 @@ func ParseNumbers(text string) ([]int, error) {
 		nums = append(nums, v)
 	}
 	return nums, nil
-	
+
 }
